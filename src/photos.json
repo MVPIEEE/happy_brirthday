@@ -1,0 +1,291 @@
+[
+  {
+    "id": "P01",
+    "original": "photos/Kunju1.png",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A woman in a yellow and green dress outdoors in warm sunlight.",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "chapter": "prologue",
+    "output": "assets/images/p01-1122.webp",
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/images/p01-480.webp"
+      },
+      {
+        "width": 800,
+        "path": "assets/images/p01-800.webp"
+      },
+      {
+        "width": 1122,
+        "path": "assets/images/p01-1122.webp"
+      }
+    ],
+    "art": null,
+    "pencil": {
+      "color": "assets/art/p01-color-pencil.webp",
+      "graphite": "assets/art/p01-graphite-pencil.webp",
+      "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/Kunju1.png",
+      "contour": "assets/art/p01-contour.svg"
+    }
+  },
+  {
+    "id": "P02",
+    "original": "photos/Serene Garden Portrait in a Mint Sari.png",
+    "width": 1086,
+    "height": 1448,
+    "alt": "A woman standing in a pale green sari beside flowering trees.",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "chapter": "ink",
+    "output": "assets/images/p02-1086.webp",
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/images/p02-480.webp"
+      },
+      {
+        "width": 800,
+        "path": "assets/images/p02-800.webp"
+      },
+      {
+        "width": 1086,
+        "path": "assets/images/p02-1086.webp"
+      }
+    ],
+    "art": null,
+    "pencil": {
+      "color": "assets/art/p02-color-pencil.webp",
+      "graphite": "assets/art/p02-graphite-pencil.webp",
+      "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/Serene Garden Portrait in a Mint Sari.png"
+    }
+  },
+  {
+    "id": "P03",
+    "original": "photos/image copy.png",
+    "width": 1024,
+    "height": 1536,
+    "alt": "A woman seated in a pale green sari beneath green foliage.",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "chapter": "ink",
+    "output": "assets/images/p03-1024.webp",
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/images/p03-480.webp"
+      },
+      {
+        "width": 800,
+        "path": "assets/images/p03-800.webp"
+      },
+      {
+        "width": 1024,
+        "path": "assets/images/p03-1024.webp"
+      }
+    ],
+    "art": null,
+    "pencil": {
+      "color": "assets/art/p03-color-pencil.webp",
+      "graphite": "assets/art/p03-graphite-pencil.webp",
+      "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/image copy.png"
+    }
+  },
+  {
+    "id": "P04",
+    "original": "photos/image copy 3.png",
+    "width": 1024,
+    "height": 1536,
+    "alt": "A woman in a pink sari in a supplied portrait collage.",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "chapter": "finale",
+    "output": "assets/images/p04-1024.webp",
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/images/p04-480.webp"
+      },
+      {
+        "width": 800,
+        "path": "assets/images/p04-800.webp"
+      },
+      {
+        "width": 1024,
+        "path": "assets/images/p04-1024.webp"
+      }
+    ],
+    "art": {
+      "path": "assets/art/p04-study.webp",
+      "method": "Procedural pigment study",
+      "source": "photos/image copy 3.png"
+    },
+    "pencil": {
+      "color": "assets/art/p04-color-pencil.webp",
+      "graphite": "assets/art/p04-graphite-pencil.webp",
+      "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/image copy 3.png"
+    }
+  },
+  {
+    "id": "P05",
+    "original": "photos/image copy 2.png",
+    "width": 1024,
+    "height": 1536,
+    "alt": "A woman in a purple dress seated beneath a tree.",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "chapter": "atelier",
+    "output": "assets/images/p05-1024.webp",
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/images/p05-480.webp"
+      },
+      {
+        "width": 800,
+        "path": "assets/images/p05-800.webp"
+      },
+      {
+        "width": 1024,
+        "path": "assets/images/p05-1024.webp"
+      }
+    ],
+    "art": {
+      "path": "assets/art/p05-study.webp",
+      "method": "Procedural pencil study",
+      "source": "photos/image copy 2.png"
+    },
+    "pencil": {
+      "color": "assets/art/p05-color-pencil.webp",
+      "graphite": "assets/art/p05-graphite-pencil.webp",
+      "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/image copy 2.png",
+      "contour": "assets/art/p05-contour.svg"
+    }
+  },
+  {
+    "id": "P06",
+    "original": "photos/image copy 5.png",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A woman in a dark embroidered outfit seated by a carved doorway.",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "chapter": "atelier",
+    "output": "assets/images/p06-1122.webp",
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/images/p06-480.webp"
+      },
+      {
+        "width": 800,
+        "path": "assets/images/p06-800.webp"
+      },
+      {
+        "width": 1122,
+        "path": "assets/images/p06-1122.webp"
+      }
+    ],
+    "art": {
+      "path": "assets/art/p06-study.webp",
+      "method": "Procedural textile study",
+      "source": "photos/image copy 5.png"
+    },
+    "pencil": {
+      "color": "assets/art/p06-color-pencil.webp",
+      "graphite": "assets/art/p06-graphite-pencil.webp",
+      "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/image copy 5.png"
+    }
+  },
+  {
+    "id": "P07",
+    "original": "photos/image copy 4.png",
+    "width": 1155,
+    "height": 1362,
+    "alt": "A woman smiling outdoors at night in a dark embroidered outfit.",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "chapter": "atelier",
+    "output": "assets/images/p07-1155.webp",
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/images/p07-480.webp"
+      },
+      {
+        "width": 800,
+        "path": "assets/images/p07-800.webp"
+      },
+      {
+        "width": 1155,
+        "path": "assets/images/p07-1155.webp"
+      }
+    ],
+    "art": null,
+    "pencil": {
+      "color": "assets/art/p07-color-pencil.webp",
+      "graphite": "assets/art/p07-graphite-pencil.webp",
+      "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/image copy 4.png",
+      "colorTexture": "assets/art/p07-color-texture.webp",
+      "graphiteTexture": "assets/art/p07-graphite-texture.webp"
+    }
+  },
+  {
+    "id": "P08",
+    "original": "photos/image.png",
+    "width": 1002,
+    "height": 1570,
+    "alt": "A woman smiling in a white floral dress indoors.",
+    "focal": [
+      0.5,
+      0.42
+    ],
+    "chapter": "rain",
+    "output": "assets/images/p08-1002.webp",
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/images/p08-480.webp"
+      },
+      {
+        "width": 800,
+        "path": "assets/images/p08-800.webp"
+      },
+      {
+        "width": 1002,
+        "path": "assets/images/p08-1002.webp"
+      }
+    ],
+    "art": null,
+    "pencil": {
+      "color": "assets/art/p08-color-pencil.webp",
+      "graphite": "assets/art/p08-graphite-pencil.webp",
+      "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/image.png",
+      "contour": "assets/art/p08-contour.svg"
+    }
+  }
+]
