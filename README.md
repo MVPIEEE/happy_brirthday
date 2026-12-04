@@ -1,33 +1,28 @@
 # A Rose Between Pages
 
-An intimate birthday book with eight supplied photographs, burgundy ink, antique optical glass, a rain window, paper wishes and a love letter. The original photos stay visible in clear HTML image elements. The experience uses natural scrolling with an optional guided mode.
+A birthday book for Kunjune, from Koko. The approved velvet, wine, parchment, rose illustration, serif typography and chapter sequence remain the foundation. The book now includes colour-pencil portraits, graphite studies, original-photo controls, handwritten-style annotations, contour drawings, red threads, hanging notes, touch hearts, and a local soundtrack.
 
-## Run
+## Open the website
 
-Requires Node.js 20 or later. There are no external runtime packages.
+**Open `index.html` directly in your browser.** Keep the project folder together so the local images, fonts, JavaScript and music can load. No installation, localhost, Node.js, backend or internet connection is required.
 
-```sh
-npm install
-npm run dev
-```
+The same is true of `dist/index.html`, the prepared publishing copy. To share a hosted version, publish the contents of `dist/` with its `public/`, `src/config.js`, `styles.css` and `standalone.js` paths intact.
 
-Open the printed local address. Serve over HTTP so modules, GLSL and the photo manifest load correctly.
+Music starts from **Sound on**. The supplied local track fades in, loops according to configuration and becomes quieter while the letter is being read. **Sound off** fades and pauses it. Switching away from the tab pauses the music.
 
-```sh
-npm run validate
-npm run build
-npm run preview
-```
+## Personalize the gift
 
-The production output is `dist/`. Publish that directory to a static host. The build removes the previous `dist/` before copying current assets. It excludes `photos/`, tools, and documentation. Source originals remain local and untouched. Get the subject’s permission before publishing personal photographs and choose access-controlled hosting for private content.
+Edit `src/config.js` and refresh the page. These settings load directly, including recipient, sender, letter, wishes, sound volume and looping. The current letter preserves the supplied English and Malayalam transliteration. There are ten wishes and eight original photographs.
 
-## Personalize
+Portrait treatments are chosen by scene, with no treatment menus or writing below the images. The book opens onto the original portrait. The ink scene pairs a single organically shaped opening with a borderless portrait woven from threads across the background. Later pages use a torn-edge pencil composition, a large graphite portrait dissolving into the paper, a fabric-like blend, a light optical window and a floral portrait fade. The memory index and eight bottom markers still reach all eight photographs.
 
-Edit `src/config.js` for the recipient, sender, optional date, dedication, letter, closing message, ten wishes, eight captions, colors and sound settings. The recipient is Kunjune, and the sender remains editable. The salutation and letter preserve the supplied personal message. Every wish can be read independently. The letter never requires completing the wishes.
+The hanging heart in the atelier opens a small affectionate note. The folded wish beside the letter reveals an additional birthday wish. Touches and opening notes produce restrained drawn hearts. Exploring the wishes draws a red-thread heart. The candle celebration includes rose-coloured paper petals, gold leaf and drawn hearts.
 
-The eight-photo manifest is `src/photos.json`. It records original filenames, dimensions, alt text, focal coordinates, chapter assignments, local output variants and derivative methods. Images retain their source aspect ratios and use `object-fit: contain` where a frame constrains them.
+## Photo mapping
 
-| ID | Original file in photos/ | Primary chapter |
+Original files in `photos/` remain untouched.
+
+| ID | Original filename | Primary chapter |
 | --- | --- | --- |
 | P01 | Kunju1.png | Book opening and glass reveal |
 | P02 | Serene Garden Portrait in a Mint Sari.png | First ink page |
@@ -38,38 +33,74 @@ The eight-photo manifest is `src/photos.json`. It records original filenames, di
 | P07 | image copy 4.png | Rain window |
 | P08 | image.png | Final birthday page |
 
-To re-encode these originals, run `python3 tools/prepare-assets.py`. This requires Pillow and preserves originals. It corrects orientation, strips metadata by re-encoding into RGB, and creates WebP widths up to 480, 800 and 1200 without upscaling. Changing filenames or photo count requires updating the asset preparation mapping and corresponding HTML image entries. Run validation afterward.
+`src/photos.json` records dimensions, original filenames, optimized outputs, art paths and methods. The colour-pencil and graphite treatments preserve source geometry, facial features, expressions and proportions. They use local image processing with paper grain and directional hatch. Contour illustrations are extracted from selected source-image crops. These are procedural studies. The primary original photographs are not replaced or altered.
 
-## Artwork
+## Local assets
 
-Three supplemental studies are produced locally with Pillow, using the original supplied photos as inputs. P04 uses smoothing and color processing for a pigment study, P05 uses a graphite-like dodge conversion, and P06 uses resampling and a woven line texture. These are procedural interpretations, rather than hand-painted originals. Their inputs and methods are recorded in the manifest. They are shown beside or above a clear original, with tracing paper that lifts away. No portraits were sent to an external image service for this redesign.
+- `public/assets/images/` contains optimized WebP originals.
+- `public/assets/art/` contains the pencil treatments, contour SVGs and earlier supplementary studies.
+- `public/assets/fonts/` contains Liberation Serif regular and italic, with the SIL OFL 1.1 license.
+- `public/assets/audio/birthday-music.mp3` is a copy of the supplied track from `sound/`. It is approximately 58 seconds long. No external music service is used.
+- `previews/before-enhancement/` and `previews/after-enhancement/` contain reference and enhanced UI screenshots.
 
-The rose illustration is an original inline SVG. Paper grain, velvet, thread, page edges and silk are procedural CSS textures. The heading serif is bundled locally as Liberation Serif regular and italic in WOFF2 format, under SIL Open Font License 1.1. The copyright and license are in assets/fonts/LICENSE.txt. Controls use the system sans-serif stack. No remote font requests are made.
+## Optional development tools
 
-## Rendering and interaction
+Node.js is used only by the development and packaging helpers. The checked-in `standalone.js` already runs the site.
 
-- One shared animation frame coordinates chapter state, optical rendering, fracture trajectories, scroll reveals and finale particles.
-- A single WebGL 2 canvas moves between the ink stage and the rain window. The shader calculates a signed-distance ink stream, droplet merging, warm edge highlights, portrait-texture refraction, approximate Fresnel reflections and bounded RGB dispersion.
-- The optical plate uses a seeded irregular triangular mesh aligned to its rectangle. Pieces have separate trajectories, delay, rotation and damping. The portrait stays on a stable HTML plane.
-- Scroll position controls the ink stream and photo masks in both directions. Natural scroll remains available throughout.
-- Optional **Play the story** advances only to the wishes. Manual wheel, touch, keyboard or pointer input cancels playback. Opening wishes, reading the letter and the finale stay under visitor control.
-- Native details elements provide ten keyboard-accessible paper wishes. The memory dialog and eight bottom markers reach every primary photo.
-- A warm original Web Audio chord plays only after explicit activation. The letter chapter is silent.
-- Replay resets the book, wishes, letter, candle and progression without re-registering handlers.
+```sh
+npm run dev
+npm run validate
+npm run build
+npm run preview
+```
 
-## Fallbacks and limits
+No external npm packages are needed. The optional development server serves the same direct-file-compatible paths.
 
-The fluid and glass are efficient procedural optical approximations. They do not trace full physical light paths or simulate fluid dynamics. The ink’s WebGL field accompanies a deterministic CSS photo mask. The rain lens samples the actual P07 portrait, while its resting distortion is restrained to preserve clarity.
+To regenerate images after changing originals, use Python with Pillow, then regenerate the browser bundle:
 
-When WebGL fails, the original window photograph remains visible and a scroll-drawn SVG ink path accompanies the photo reveals. Reduced motion removes pinned ink progression, moving fragments and particles, displays both ink photos in reading order, and opens the letter. Without JavaScript, the primary photographs, wishes and letter remain available through HTML and native details elements.
+```sh
+python3 tools/prepare-assets.py
+python3 tools/pencil-art.py
+npm run build
+```
 
-Mobile rendering caps pixel ratio, reduces fragment count and lowers resolution when measured frame times rise. Drawing pauses when the tab is hidden. GPU resources are disposed on page exit and context loss leaves a readable original. No fixed frame rate is claimed. See `TEST_REPORT.md` for actual checks and measured sizes.
+`tools/standalone.mjs` embeds shader source, photo metadata and small rain-window textures into a classic browser script. This avoids module-fetch and local-image WebGL restrictions under `file://`. Editable settings stay outside that bundle, so changing the letter requires only refreshing the page.
+
+## Rendering and accessibility
+
+One shared animation frame coordinates chapter state, irregular glass fragments, ink progression, portrait reveals, contour strokes, touch hearts and the candle celebration. A single WebGL 2 canvas moves between the ink stage and the rain window. The rain lens samples the selected portrait treatment with approximate refraction, Fresnel edges, ripple displacement and subtle dispersion. Separate HTML images preserve readable access if optics fail.
+
+Natural scrolling is the default. Optional story playback pauses on manual input and ends before wishes and reading. Reduced motion disables traveling hearts, swinging ornaments, moving fragments, particles and pinned ink effects. The letter remains selectable HTML text. Controls support touch, keyboard input and visible focus.
+
+Glass, paper, stitching, pigment and fluid are procedural visual approximations. They do not simulate full physical optics, fluid dynamics or cloth. No facial geometry editing, private-photo upload, tracking, microphone or camera access is used.
+
+See `TEST_REPORT.md` for actual validation, browser checks and limitations. Personal photographs should be shared only with permission and an appropriate hosting audience.
+
+## Birthday details throughout the book
+
+The chapter layout, palette, typography, original photographs and soundtrack are preserved. Twelve margin decorations use ten locally stored, hand-drawn SVG illustrations in `public/assets/illustrations/`. Their linework and translucent washes match the pencil-and-paper materials.
+
+- The opening book has a candlelit cake sticker and birthday bunting. Tap the cake for a wish.
+- The ink page has a floating balloon with a moving string. Tap it to release hearts and small birthday shapes.
+- The atelier has a ribbon-wrapped gift, a graphite-style party hat and fine pencil sparkles. Tap the gift to unwrap a wish.
+- The rain window has a floral sprig and a hanging miniature wish card.
+- The wishes page has another small bunting and a curled ribbon. Drag the ribbon down or tap it for petals, stars, hearts and gold confetti.
+- The letter has an illustrated birthday cupcake with a glowing candle and an extra wish.
+- The final portrait has a restrained sparkle doodle alongside the existing candle celebration.
+
+All interactive illustrations have keyboard-accessible buttons. Surprise notes close with their button or Escape. Decorative motion pauses outside the viewport and respects reduced motion. Replay resets the balloon, gift and ribbon states. The illustrations are compiled into `standalone.js`, so they need no fetches, server or internet connection at runtime.
+
+`tools/birthday-check.mjs` tests the new surprises and layout at 320, 390, 430 and 1440 CSS pixels through direct-file execution. Screenshots are saved in `previews/birthday-details/`.
 
 
-## Acceptance checks
+## Integrated photographic compositions
 
-`tools/browser-check.mjs` contains the browser walkthrough. It requires Node.js 22+, the production server at `http://127.0.0.1:4173`, and a Chrome instance with DevTools enabled at port 9223. Start `npm run preview`, launch Chrome with `--remote-debugging-port=9223` using a separate profile, then run `node tools/browser-check.mjs`. The check writes screenshots under `/tmp/rose-qa-*.png`. Headless Chrome with SwiftShader was used in this workspace.
+Photo captions, treatment labels, annotations beneath photographs and comparison controls have been removed. The eight originals remain in the project and in the accessible memory index. Artistic treatments are fixed per scene so the composition stays coherent on every visit.
 
-The walkthrough covers all chapters at 320, 390, 430 and 1440 CSS pixels, reverse ink progression, keyboard wishes, memory links, sound toggles, reduced motion, slow-network loading, unavailable WebGL, context loss, and no-JavaScript HTML.
+The ink scene has exactly one framed photograph, inside an asymmetric organic opening. P03 occupies the environment as a woven portrait, with faint graphite repetitions behind it. Its canvas first lays neutral warp strands, then constructs 216 individual coloured weft rows across 144 crossings. The colours come from the source photograph at the same coordinates. Alternating over/under crossings, loose moving ends, highlights and contrast-following curved stitches give the threads depth. Cached individual thread strips keep redraws light. Scroll progress constructs and removes the rows deterministically in either direction. A full photographic bitmap is never painted over the completed weaving.
 
-The visible red thread, cover seal and parallax, fracture-to-glint motion, drawn pencil accents, stitched border, refractive rain ripple, letter rose stroke and final garden share the page's narrative. Artwork remains a supplemental procedural interpretation, with the unmodified portrait dominant.
+“A quiet impression” is a borderless, oversized graphite portrait with intersecting soft edge masks and a faint background echo. The colour spread gains colour through an automatic graphite-to-pencil reveal. Textile threads draw a small heart, and the final original portrait dissolves into the floral page.
+
+The weaving is a procedural visual construction, rather than cloth simulation. Its colour grid deliberately renders individual fibers, so it has textile detail rather than full photographic pixel detail. Reduced motion and unavailable Canvas use a clear static portrait. Everything continues to work directly from index.html.
+
+Run tools/photography-check.mjs against a Chrome DevTools session for the current photographic checks. Screenshots are stored in previews/integrated-portraits/.
