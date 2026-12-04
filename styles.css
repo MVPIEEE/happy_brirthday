@@ -961,9 +961,8 @@ body:not(.js) .garden-thread,body:not(.js) .garden-heart,body:not(.js) .garden-c
 .finale-garland path{stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
 .stage-ribbon .finale-garland path{transition:stroke-dashoffset 2.4s cubic-bezier(.4,.1,.2,1);stroke-dashoffset:0}
 
-/* Her portrait warms into full colour once the wish is made. */
-.final-portrait .portrait-image{filter:saturate(.45) sepia(.22) brightness(1.02);transition:filter 2.8s ease}
-.stage-portrait .final-portrait .portrait-image{filter:none}
+/* Her portrait is always shown in its true, full colour. */
+.final-portrait .portrait-image{filter:none}
 .final-portrait::before{content:"";position:absolute;inset:8% 6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#ffd9a066,transparent);opacity:0;transition:opacity 2.5s}
 .stage-portrait .final-portrait::before{opacity:1}
 
@@ -987,7 +986,7 @@ body:not(.js) .garden-thread,body:not(.js) .garden-heart,body:not(.js) .garden-c
 @media(prefers-reduced-motion:reduce){
  .cake-flame,.cake-halo,.rise-balloon svg{animation:none!important}
  .wished .cake-flame{opacity:0}
- .rise-balloon,.final-portrait .portrait-image,.finale-garland path{transition:none!important}
+ .rise-balloon,.finale-garland path{transition:none!important}
  .stage-greeting #final-greeting h3{animation:none}
 }
 body:not(.js) .candle-art{display:block}
@@ -1036,3 +1035,19 @@ html,body{overflow-x:clip}
  .ink-photo[data-portrait=P03]{inset:-6% auto auto -2%;width:min(62vw,17rem)}
 }
 @media(max-width:760px){.candle-button{width:fit-content;margin-inline:auto}#candle-label{justify-content:center}}
+
+/* Finale portrait: full colour, full image, no fading mask; a soft print like the others. */
+.final-portrait .portrait-surfaces{
+ mask-image:none!important;-webkit-mask-image:none!important;mix-blend-mode:normal;
+ border-radius:1.25rem;overflow:hidden;
+ box-shadow:0 2px 6px #4a2a1c12,0 1.6rem 3rem -1.2rem #4a2a1c38;
+}
+.final-portrait .portrait-image{display:block;width:100%;object-fit:cover}
+
+/* Painted studies (P05 colour pencil, P06 oil): show the whole artwork, never crop it to the screen. */
+.graphite .original{width:min(40vw,32rem,calc(80svh * 2 / 3))}
+.textile .original{max-width:min(100%,calc(80svh * .8))}
+.graphite .portrait-image,.textile .portrait-image{max-height:none;height:auto;object-fit:contain}
+@media(max-width:760px){
+ .graphite .original{width:100%;max-width:min(28rem,calc(78svh * 2 / 3))}
+}

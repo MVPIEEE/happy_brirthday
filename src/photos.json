@@ -177,6 +177,11 @@
       "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
       "source": "photos/image copy 2.png",
       "contour": "assets/art/p05-contour.svg"
+    },
+    "study": {
+      "path": "assets/art/p05-colour-shaded.webp",
+      "method": "Colour-pencil drawing of the full scene: flow-following strokes, strong pigment, paper tooth (tools/colour-pencil-art.py --scene)",
+      "source": "photos/image copy 2.png"
     }
   },
   {
@@ -214,6 +219,11 @@
       "color": "assets/art/p06-color-pencil.webp",
       "graphite": "assets/art/p06-graphite-pencil.webp",
       "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
+      "source": "photos/image copy 5.png"
+    },
+    "study": {
+      "path": "assets/art/p06-oil-portrait.webp",
+      "method": "Alla-prima oil sketch: coarse-to-fine brush strokes, sienna wash on canvas (tools/oil-portrait-art.py)",
       "source": "photos/image copy 5.png"
     }
   },
@@ -286,6 +296,26 @@
       "method": "Local pencil shading, source-color blending, directional hatch and paper grain",
       "source": "photos/image.png",
       "contour": "assets/art/p08-contour.svg"
+    },
+    "study": {
+      "path": "assets/art/p08-watercolour-1002.webp",
+      "texture": "assets/art/p08-watercolour-640.webp",
+      "variants": [
+        {
+          "width": 480,
+          "path": "assets/art/p08-watercolour-480.webp"
+        },
+        {
+          "width": 800,
+          "path": "assets/art/p08-watercolour-800.webp"
+        },
+        {
+          "width": 1002,
+          "path": "assets/art/p08-watercolour-1002.webp"
+        }
+      ],
+      "method": "Supplied watercolour-and-pencil artwork of this photo",
+      "source": "art-sources/p08-watercolour-art.png"
     }
   }
 ]
